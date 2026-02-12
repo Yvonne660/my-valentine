@@ -1,0 +1,115 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+}
+
+/* Headline */
+h1 {
+    color: #d32f2f;
+    font-size: 2.8em;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+/* Message */
+.message {
+    font-size: 1.3em;
+    margin: 25px 0;
+    color: #333;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 0.5s;
+}
+
+/* Images */
+.images {
+    margin: 20px 0;
+}
+
+.images img {
+    width: 150px; /* fixed width */
+    height: auto; /* maintain aspect ratio */
+    margin: 10px;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+.images img:nth-child(1) {
+    animation-delay: 1s; /* first image fades in */
+}
+
+.images img:nth-child(2) {
+    animation-delay: 1.5s; /* second image fades in slightly after */
+}
+
+.images img:hover {
+    transform: scale(1.1);
+    transition: transform 0.5s;
+}
+
+/* Button */
+button {
+    padding: 18px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 12px;
+    background-color: #d32f2f;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, opacity 1s;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 2s;
+}
+
+button:hover {
+    background-color: #f06292;
+    transform: scale(1.05);
+}
+
+/* Response message */
+#response {
+    margin-top: 25px;
+    font-size: 1.5em;
+    color: #d32f2f;
+    font-weight: bold;
+    opacity: 0;
+}
+
+/* Heart animation styling */
+.heart {
+    position: absolute;
+    font-size: 25px;
+    color: #ff2d95;
+    animation: float 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-900px) scale(1.5); opacity: 0; }
+}
+
+/* Fade-in keyframes */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
